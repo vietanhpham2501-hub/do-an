@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thực Đơn Quán Ăn</title>
+    <style>
+        /* Reset và cấu hình cơ bản */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f6f0;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Tiêu đề chính */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px dashed #ff6b6b;
+            padding-bottom: 20px;
+        }
+
+        header h1 {
+            color: #ff6b6b;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-style: italic;
+            color: #777;
+            margin-top: 5px;
+        }
+
+        /* Danh mục món ăn */
+        .menu-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: #e67e22;
+            border-left: 5px solid #e67e22;
+            padding-left: 10px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        /* Lưới hiển thị món ăn */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+        }
+
+        /* Chi tiết từng món */
+        .menu-item {
+            display: flex;
+            align-items: center; /* Căn giữa hình ảnh và thông tin theo chiều dọc */
+            padding: 15px;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+            background: #fff;
+            border: 1px solid #f1f2f6;
+        }
+
+        .menu-item:hover {
+            background-color: #fff5f5;
+        }
+
+        /* Hình ảnh món ăn */
+        .item-image {
+            width: 90px;
+            height: 90px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-right: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .item-info {
+            flex: 1;
+            padding-right: 10px;
+        }
+
+        .item-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #2c3e50;
+        }
+
+        .item-description {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+
+        .item-price {
+            font-weight: bold;
+            color: #ff6b6b;
+            font-size: 1.1rem;
+            white-space: nowrap;
+        }
+
+        /* Nhãn đặc biệt (Bán chạy, Cay...) */
+        .badge {
+            display: inline-block;
+            background: #ff4757;
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+
+        /* Responsive cho điện thoại nhỏ */
+        @media (max-width: 480px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 20px;
+            }
+            .menu-item {
+                flex-direction: row; /* Giữ ảnh nằm cạnh chữ hoặc chuyển thành column nếu muốn ảnh lên trên */
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Góc Ẩm Thực Việt</h1>
+        <p>Món ăn đậm đà - Đượm vị quê hương</p>
+    </header>
+
+    <!-- KHAI VỊ -->
+    <section class="menu-section">
+        <h2 class="section-title">Món Khai Vị</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=300&q=80" alt="Gỏi Cuốn Tôm Thịt" class="item-image">
+                <div class="item-info">
+                    <span class="item-name">Gỏi Cuốn Tôm Thịt</span>
+                    <p class="item-description">Tôm tươi, thịt ba chỉ, bún và rau sống cuộn trong bánh tráng, dùng kèm tương đen đặc chế.</p>
+                </div>
+                <div class="item-price">45.000 đ</div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=300&q=80" alt="Chả Giò Hải Sản" class="item-image">
+                <div class="item-info">
+                    <span class="item-name">Chả Giò Hải Sản <span class="badge">Bán Chạy</span></span>
+                    <p class="item-description">Nhân hải sản băm nhỏ trộn khoai môn, chiên giòn rụm.</p>
+                </div>
+                <div class="item-price">55.000 đ</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MÓN CHÍNH -->
+    <section class="menu-section">
+        <h2 class="section-title">Món Chính</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=300&q=80" alt="Phở Bò Tái Nạm" class="item-image">
+                <div class="item-info">
+                    <span class="item-name">Phở Bò Tái Nạm</span>
+                    <p class="item-description">Bánh phở mềm, thịt bò tươi ngon hòa quyện cùng nước dùng ninh từ xương ống suốt 12 tiếng.</p>
+                </div>
+                <div class="item-price">65.000 đ</div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=300&q=80" alt="Cơm Tấm Sườn Bì Chả" class="item-image">
+                <div class="item-info">
+                    <span class="item-name">Cơm Tấm Sườn Bì Chả <span class="badge">Đặc Biệt</span></span>
+                    <p class="item-description">Sườn nướng mật ong thơm phức, bì thơm thính và chả trứng đậm đà.</p>
+                </div>
+                <div class="item-price">70.000 đ</div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1564844534614-b59e53326794?auto=format&fit=crop&w=300&q=80" alt="Bún Chả Hà Nội" class="item-image">
+                <div class="item-info">
+                    <span class="item-name">Bún Chả Hà Nội</span>
+                    <p class="item-description">Thịt viên và thịt ba chỉ nướng than hoa, ngập trong nước chấm chua ngọt kèm đu đủ xanh.</p>
+                </div>
+                <div class="item-price">60.000 đ</div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1625398407796-82650a8c135f?auto=format&fit=crop&w=300&q=80" alt="Mì Quảng Gà Ta" class="item-image">
+                <div class="item-info">
+                    <span class="item-name">Mì Quảng Gà Ta</span>
+                    <p class="item-description">Sợi mì quảng dai, thịt gà ta săn chắc, nước lèo đậm đà ăn kèm bánh đa giòn.</p>
+                </div>
+                <div class="item-price">55.000 đ</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ĐỒ UỐNG -->
+    <section class="menu-section">
+        <h2 class="section-title">Thức Uống</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=300&q=80" alt="Cà Phê Sữa Đá" class="item-image">
+                <div class="item-info">
+                    <span class="item-name">Cà Phê Sữa Đá</span>
+                    <p class="item-description">Cà phê pha phin nguyên chất kết hợp sữa đặc đậm đà kiểu Việt Nam.</p>
+                </div>
+                <div class="item-price">29.000 đ</div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=300&q=80" alt="Trà Tắc Hạt Chia" class="item-image">
+                <div class="item-info">
+                    <span class="item-name">Trà Tắc Hạt Chia</span>
+                    <p class="item-description">Thức uống giải nhiệt sảng khoái cho ngày hè.</p>
+                </div>
+                <div class="item-price">25.000 đ</div>
+            </div>
+        </div>
+    </section>
+</div>
+
+</body>
+</html>
